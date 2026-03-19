@@ -52,6 +52,26 @@ def retccl(tile_px, **kwargs):
     return RetCCLFeatures(center_crop=(tile_px != 256), **kwargs)
 
 @register_torch
+def conch_v1_5(tile_px, checkpoint_path, img_size=448, **kwargs):
+    from .conch import ConchV15Features
+    return ConchV15Features(
+        checkpoint_path=checkpoint_path,
+        img_size=img_size,
+        center_crop=(tile_px != img_size),
+        **kwargs
+    )
+
+@register_torch
+def conch(tile_px, checkpoint_path, img_size=448, **kwargs):
+    from .conch import ConchFeatures
+    return ConchFeatures(
+        checkpoint_path=checkpoint_path,
+        img_size=img_size,
+        center_crop=(tile_px != img_size),
+        **kwargs
+    )
+
+@register_torch
 def resnet18_imagenet(tile_px, **kwargs):
     return TorchImagenetLayerExtractor('resnet18', tile_px, **kwargs)
 
