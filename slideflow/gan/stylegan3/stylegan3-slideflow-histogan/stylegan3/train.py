@@ -265,6 +265,7 @@ def default_kwargs(
     lazy_resume: bool = False,
     train_histogan = False,
     feature_extractor = 'ctranspath',
+    feature_extractor_kwargs = None,
     histo_lambda = 100
 ):
     return dict(locals())
@@ -318,6 +319,7 @@ def train(ctx=None, **kwargs):
     # HistoGAN training arguments
     c.loss_kwargs.train_histogan = opts.train_histogan
     c.loss_kwargs.feature_extractor = opts.feature_extractor
+    c.loss_kwargs.feature_extractor_kwargs = opts.feature_extractor_kwargs or {}
     c.loss_kwargs.histo_lambda = opts.histo_lambda
     
     # Lazy resume.

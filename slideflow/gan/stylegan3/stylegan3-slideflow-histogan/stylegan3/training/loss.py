@@ -23,7 +23,7 @@ class Loss:
 #----------------------------------------------------------------------------
 
 class StyleGAN2Loss(Loss):
-    def __init__(self, device, G, D, augment_pipe=None, r1_gamma=10, style_mixing_prob=0, pl_weight=0, pl_batch_shrink=2, pl_decay=0.01, pl_no_weight_grad=False, blur_init_sigma=0, blur_fade_kimg=0, train_histogan = False, feature_extractor = 'ctranspath', histo_lambda = 100):
+    def __init__(self, device, G, D, augment_pipe=None, r1_gamma=10, style_mixing_prob=0, pl_weight=0, pl_batch_shrink=2, pl_decay=0.01, pl_no_weight_grad=False, blur_init_sigma=0, blur_fade_kimg=0, train_histogan = False, feature_extractor = 'ctranspath', feature_extractor_kwargs = None, histo_lambda = 100):
         super().__init__()
         self.device             = device
         self.G                  = G
@@ -41,7 +41,8 @@ class StyleGAN2Loss(Loss):
         self.train_histogan = train_histogan
         if train_histogan:
             from slideflow.model import build_feature_extractor
-            self.feature_extractor = build_feature_extractor(feature_extractor, tile_px=512, device = device, force_uint8 = False, no_grad = False)
+            fe_kwargs = feature_extractor_kwargs or {}
+            self.feature_extractor = build_feature_extractor(feature_extractor, tile_px=512, device=device, force_uint8=False, no_grad=False, **fe_kwargs)
             self.histo_lambda = histo_lambda
             self.l1_loss = torch.nn.L1Loss().to(device)
             
